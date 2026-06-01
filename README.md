@@ -21,44 +21,59 @@
 
 ## 快速开始
 
-### 1. 安装依赖
+### 安装
 
 ```bash
+# 克隆仓库
+git clone https://github.com/loop-zer0/anymd.git
+cd anymd
+
+# 一键安装所有 Python 依赖
 python anymd.py --install
 ```
 
-### 2. 转换文件
+### Linux / macOS 用户
+
+```bash
+# 给启动脚本加执行权限
+chmod +x anymd
+
+# 添加到 PATH（可选，之后任何目录都能用）
+sudo ln -s "$(pwd)/anymd" /usr/local/bin/anymd
+
+# 使用
+anymd report.pdf
+```
+
+### Windows 用户
+
+直接双击 `anymd.bat`，或用 PowerShell：
+
+```powershell
+python anymd.py report.pdf
+```
+
+### 使用示例
 
 ```bash
 # 转换到终端（直接喂给 LLM）
-python anymd.py report.pdf
+anymd report.pdf
+python anymd.py report.pdf   # 如果没加 PATH
 
 # 保存为 Markdown 文件
-python anymd.py data.xlsx -o data.md
+anymd data.xlsx -o data.md
 
 # 批量转换
-python anymd.py *.pdf *.docx -o ./output/
+anymd *.pdf *.docx -o ./output/
 
 # 图片 OCR（支持多语言）
-python anymd.py scan.png --ocr-lang jpn
+anymd scan.png --ocr-lang jpn
 
 # 查看文件信息
-python anymd.py large_file.pdf --info
+anymd large_file.pdf --info
 
 # 限制输出长度
-python anymd.py huge.docx -n 8000
-```
-
-### 3. Windows 用户
-
-双击 `anymd.bat`，或添加到系统 PATH 后直接在终端输入 `anymd`。
-
-### 4. 检查状态
-
-```bash
-python anymd.py --check    # 依赖状态 + OCR 语言
-python anymd.py --types    # 支持格式列表
-python anymd.py --ocr-list # 可用 OCR 语言包
+anymd huge.docx -n 8000
 ```
 
 ## 核心特性

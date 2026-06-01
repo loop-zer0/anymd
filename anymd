@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# anymd — 万能文件转 Markdown 转换器
+# https://github.com/loop-zer0/anymd
+
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+export PYTHONIOENCODING=utf-8
+
+# 自动检测 Python 解释器
+PYTHON=""
+for py in python3 python; do
+    if command -v "$py" &>/dev/null; then
+        $py -c "import sys; exit(0 if sys.version_info >= (3,8) else 1)" 2>/dev/null && PYTHON="$py" && break
+    fi
+done
+
+if [ -z "$PYTHON" ]; then
+    echo "[ERROR] Python 3.8+ not found"
+    exit 1
+fi
+
+exec "$PYTHON" "$SCRIPT_DIR/anymd.py" "$@"
